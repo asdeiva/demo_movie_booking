@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simple Movie Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <div id="app">
+            <!-- Login Screen -->
+            <section id="login-screen" class="screen">
+                <h1>Welcome</h1>
+                <p>Login with your mobile number to continue</p>
+                <input id="mobile-input" type="tel" placeholder="Enter mobile number (10 digits)" maxlength="10">
+                <button id="send-otp">Send OTP</button>
+                <div id="otp-area" class="hidden">
+                    <p id="otp-hint" class="muted"></p>
+                    <input id="otp-input" type="text" placeholder="Enter OTP">
+                    <button id="verify-otp">Verify OTP</button>
+                </div>
+            </section>
+
+            <!-- Movie List -->
+            <section id="movies-screen" class="screen hidden">
+                <header class="topbar">
+                    <h2>Now Showing</h2>
+                    <div>
+                        <button id="bookings-btn" class="link">My Bookings</button>
+                        <button id="logout-btn" class="link">Logout</button>
+                    </div>
+                </header>
+                <div id="movies-grid" class="grid"></div>
+            </section>
+
+            <!-- Bookings List -->
+            <section id="bookings-screen" class="screen hidden">
+                <header class="topbar">
+                    <button id="back-to-movies-from-bookings" class="link">← Back</button>
+                    <h2>My Bookings</h2>
+                </header>
+                <div id="bookings-list" class="bookings-list"></div>
+            </section>
+
+            <!-- Seat Selection -->
+            <section id="seats-screen" class="screen hidden">
+                <header class="topbar">
+                    <button id="back-to-movies" class="link">← Back</button>
+                    <h2 id="seats-movie-title">Select Seats</h2>
+                </header>
+                <div id="screen-label">Screen</div>
+                <div id="seat-map" class="seat-map"></div>
+                <div class="legend">
+                    <div><span class="seat available"></span> Available</div>
+                    <div><span class="seat selected"></span> Selected</div>
+                    <div><span class="seat occupied"></span> Occupied</div>
+                </div>
+                <div class="seat-actions">
+                    <div id="selected-info">No seats selected</div>
+                    <button id="proceed-payment" disabled>Proceed to Payment</button>
+                </div>
+            </section>
+
+            <!-- Payment -->
+            <section id="payment-screen" class="screen hidden">
+                <header class="topbar">
+                    <button id="back-to-seats" class="link">← Back</button>
+                    <h2>Payment</h2>
+                </header>
+                <div class="payment-card">
+                    <p id="payment-summary"></p>
+                    <label>Card number (dummy)</label>
+                    <input id="card-number" placeholder="4242 4242 4242 4242">
+                    <label>Name on card</label>
+                    <input id="card-name" placeholder="Full name">
+                    <button id="pay-now">Pay Now</button>
+                </div>
+            </section>
+
+            <!-- Confirmation -->
+            <section id="confirmation-screen" class="screen hidden">
+                <h2>Booking Confirmed</h2>
+                <div id="confirmation-details" class="confirmation"></div>
+                <div class="confirmation-actions">
+                    <button id="back-to-list">Back to Movies</button>
+                </div>
+            </section>
+        </div>
+
+        <script src="script.js"></script>
+</body>
+</html>
